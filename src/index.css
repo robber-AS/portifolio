@@ -70,7 +70,8 @@ h2::after {
 .e4 { bottom: 2%; right: -6%; }
 @keyframes girar { to { transform: rotate(360deg); } }
 @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@media (prefers-reduced-motion: reduce) { .anel, .etiqueta { animation: none; } }
+/* As animações decorativas (anel, etiquetas, letreiro) ficam sempre ativas,
+   mesmo quando o sistema/navegador sinaliza "movimento reduzido". */
 .eyebrow { color: var(--destaque2); margin: 0; font-weight: 600; }
 .hero h1 {
   font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.1; margin: 8px 0;
@@ -209,12 +210,6 @@ h2:hover::after { width: 96px; }
 .tech:hover { color: var(--texto); border-color: var(--destaque2); transform: translateY(-2px); }
 @keyframes rolar { to { transform: translateX(-50%); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee-trilho { animation: none; }
-  .revelar { opacity: 1; transform: none; }
-  .hero-texto > *, .orbita { animation: none; }
-  * { transition-duration: .01ms !important; }
-}
 
 @media (max-width: 720px) {
   .orbita { margin: 20px 28px; }
